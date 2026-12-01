@@ -1,0 +1,24 @@
+import type { CodegenConfig } from '@graphql-codegen/cli'
+
+const config: CodegenConfig = {
+  overwrite: true,
+  ignoreNoDocuments: true,
+  schema: '../legalite-backend/src/schema.gql',
+  documents: ['src/lib/graphql/**/*.ts', '!src/lib/graphql/generated/**'],
+  generates: {
+    'src/types/generated/': {
+      preset: 'client',
+      presetConfig: {
+        // We don't use GraphQL fragments anywhere yet — masking adds an
+        // opaque wrapper around return data that confuses Apollo's
+        // useQuery/useMutation type inference.
+        fragmentMasking: false,
+      },
+      config: {
+        useTypeImports: true,
+      },
+    },
+  },
+}
+
+export default config
