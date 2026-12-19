@@ -11,6 +11,7 @@ import { EventNoticeBanner } from '@/components/shared/EventNoticeBanner'
 import { EventDuePrompt } from '@/components/shared/EventDuePrompt/EventDuePrompt'
 import { ConfirmHost } from '@/components/shared/ConfirmDialog'
 import { AccessSync } from '@/components/shared/AccessSync'
+import { PlanGate } from '@/components/subscription/PlanGate'
 
 export default function DashboardLayout({
   children,
@@ -21,6 +22,8 @@ export default function DashboardLayout({
     <AuthGuard>
       {/* Keeps permissions current when an admin changes roles or access. */}
       <AccessSync />
+      {/* A firm that has not chosen a Legalite plan is sent to the plan step. */}
+      <PlanGate />
       {/* Mount priority-reminder scanner once at the layout level
           so flagged-case hearing reminders fire anywhere inside
           the authenticated app, not just on the dashboard page. */}
