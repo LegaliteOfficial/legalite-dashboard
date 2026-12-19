@@ -11,12 +11,12 @@ export type SubscriptionPlan = SubscriptionPlansQuery['subscriptionPlans'][numbe
 /** The founding member price runs to the end of the promo year. */
 export const FOUNDING_PRICE_NOTE = 'Founding member price until January 2028'
 
-const PLAN_ICONS: Record<string, typeof User> = {
+export const PLAN_ICONS: Record<string, typeof User> = {
   sole_practitioner: User,
   law_firm: Buildings,
 }
 
-const PLAN_POINTS: Record<string, string[]> = {
+export const PLAN_POINTS: Record<string, string[]> = {
   sole_practitioner: [
     'One user',
     'Cases, clients, calendar, deadlines and documents',
