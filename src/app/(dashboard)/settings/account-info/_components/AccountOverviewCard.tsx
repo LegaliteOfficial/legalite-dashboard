@@ -9,6 +9,7 @@ import { useFirmMembers } from '@/hooks/use-firm-members'
 import { CurrentFirmQueryDoc, UpdateFirmMutationDoc } from '@/lib/graphql/firms'
 import { errorMessage } from '@/lib/errors'
 import type { CurrentFirmQuery } from '@/types/generated/graphql'
+import { useFirmSubscription } from '@/hooks/use-subscription'
 import { planLabel } from '../_constants'
 
 type Firm = NonNullable<CurrentFirmQuery['currentFirm']>
@@ -22,6 +23,8 @@ const STATUS_STYLE: Record<string, { label: string; bg: string; color: string }>
 /** Who owns the firm account, its plan, its members and where billing mail goes. */
 export function AccountOverviewCard({ firm }: { firm: Firm }) {
   const { data: members } = useFirmMembers()
+  // The Legalite plan the firm chose; the older firms.plan label is only a fallback.
+  const { subscription } = useFirmSubscription()
   const [updateFirm, { loading: saving }] = useMutation(UpdateFirmMutationDoc, {
     refetchQueries: [CurrentFirmQueryDoc],
     awaitRefetchQueries: true,
@@ -82,7 +85,7 @@ export function AccountOverviewCard({ firm }: { firm: Firm }) {
             className="inline-flex items-center rounded-md px-2.5 py-1 text-[12px] font-bold"
             style={{ background: 'var(--gold-muted)', color: 'var(--gold-dark)' }}
           >
-            {planLabel(firm.plan)}
+            {subscription?.plan_name ?? planLabel(firm.plan)}
           </span>
           <span
             className="inline-flex items-center rounded-md px-2.5 py-1 text-[12px] font-semibold"
