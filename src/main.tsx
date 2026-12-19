@@ -4,6 +4,9 @@ import { BrowserRouter } from 'react-router-dom'
 import './app/globals.css'
 import { Providers } from './app/providers'
 import { App } from './app/App'
+import { installStaleBuildReload } from './lib/stale-build-reload'
+
+installStaleBuildReload()
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
