@@ -61,7 +61,8 @@ export default function SignupPage() {
         setServerError('Registration failed. Please try again.')
         return
       }
-      router.push('/dashboard')
+      // Next step: pick a Legalite plan (free first month), then the app.
+      router.push('/onboarding/plan')
     } catch (err: unknown) {
       const message =
         err instanceof CombinedGraphQLErrors

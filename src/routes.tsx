@@ -57,6 +57,7 @@ const P__dashboard__tasks = lazy(() => import('./app/(dashboard)/tasks/page'))
 const P_auth_callback = lazy(() => import('./app/auth/callback/page'))
 const P_auth_complete = lazy(() => import('./app/auth/complete/page'))
 const P_legal_docs_upload = lazy(() => import('./app/legal-docs-upload/page'))
+const P_onboarding_plan = lazy(() => import('./app/onboarding/plan/page'))
 
 function Lazy() {
   return (
@@ -97,6 +98,7 @@ export const routes: RouteObject[] = [
       { path: 'auth/callback', element: <P_auth_callback /> },
       { path: 'auth/complete', element: <P_auth_complete /> },
       { path: 'legal-docs-upload', element: <P_legal_docs_upload /> },
+      { path: 'onboarding/plan', element: <P_onboarding_plan /> },
     ],
   },
   {

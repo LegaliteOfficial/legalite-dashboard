@@ -6,6 +6,8 @@ import { PageHeader } from '@/components/shared/PageHeader'
 import { Card } from '@/components/ui/card'
 import { useAuthStore } from '@/stores/auth.store'
 import { DEV_BYPASS, hasPermission } from '@/lib/access'
+import { useFirmSubscription } from '@/hooks/use-subscription'
+import { trialBadge } from '@/components/subscription/TrialStatus'
 
 type Item = {
   label: string
@@ -51,7 +53,13 @@ export default function SettingsHubPage() {
   const isOwner = useAuthStore((s) => s.activeMembership?.firm_role === 'owner')
   const visible = (item: Item) =>
     DEV_BYPASS || !item.permission || hasPermission(permissions ?? [], item.permission)
-  const columns = COLUMNS.map((c) => ({ ...c, items: c.items.filter(visible) })).filter(
+  // Plan and trial days left, shown on the account item for those who manage it.
+  const canSeeAccount = DEV_BYPASS || hasPermission(permissions ?? [], 'manage-account-info')
+  const { subscription, loading: subLoading } = useFirmSubscription({ skip: !canSeeAccount })
+  const accountBadge = canSeeAccount && !subLoading ? trialBadge(subscription) : undefined
+  const withBadges = (item: Item): Item =>
+    item.href === '/settings/account-info' && accountBadge ? { ...item, badge: accountBadge } : item
+  const columns = COLUMNS.map((c) => ({ ...c, items: c.items.filter(visible).map(withBadges) })).filter(
     (c) => c.items.length > 0,
   )
   return (
